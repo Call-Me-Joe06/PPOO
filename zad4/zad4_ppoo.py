@@ -1,9 +1,6 @@
+#Oliwier Król 343549
 import numpy as np
 from scipy import stats
-
-# ============================================================================
-# ZADANIE 4 - WYRÓWNANIE WYSOKOŚCI METODĄ NAJMNIEJSZYCH KWADRATÓW
-# ============================================================================
 
 HR = 1.00
 h = np.array([1.04, 2.05, 3.03])

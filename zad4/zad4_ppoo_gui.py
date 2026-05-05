@@ -1,9 +1,9 @@
+#Oliwier Król 343549
 import tkinter as tk
 from tkinter import ttk, scrolledtext
 import numpy as np
 import sys
 
-# KONTROLA STARTU - to powinno pojawić się w czarnym oknie
 print(">>> Inicjalizacja programu... Proszę czekać.")
 
 class HeightAdjustmentApp:
@@ -12,16 +12,16 @@ class HeightAdjustmentApp:
         self.root.title("Wyrównanie wysokości - Geodezja")
         self.root.geometry("750x650")
 
-        # Styl GUI
+        # GUI
         style = ttk.Style()
         style.configure("TButton", font=("Segoe UI", 10))
         style.configure("TLabel", font=("Segoe UI", 10))
 
-        # --- GŁÓWNY KONTENER ---
+        
         main_frame = ttk.Frame(root, padding="15")
         main_frame.pack(fill=tk.BOTH, expand=True)
 
-        # --- SEKCJA WEJŚCIOWA ---
+        
         input_frame = ttk.LabelFrame(main_frame, text=" Parametry sieci (Dane z obrazka) ", padding="10")
         input_frame.pack(fill=tk.X, pady=5)
 
@@ -35,7 +35,7 @@ class HeightAdjustmentApp:
         ttk.Label(input_frame, text="Przewyższenie [m]", font=("Segoe UI", 9, "bold")).grid(row=1, column=1)
         ttk.Label(input_frame, text="Błąd m [cm]", font=("Segoe UI", 9, "bold")).grid(row=1, column=2)
 
-        # Pola dla h1, h2, h3 i m1, m2, m3
+        # h1, h2, h3 i m1, m2, m3
         self.entries_h = []
         self.entries_m = []
         default_h = ["1.04", "2.05", "3.03"]
@@ -54,11 +54,11 @@ class HeightAdjustmentApp:
             ent_m.grid(row=i+2, column=2, padx=5, pady=2)
             self.entries_m.append(ent_m)
 
-        # Przycisk
+        
         self.btn_calc = ttk.Button(main_frame, text="WYKONAJ WYRÓWNANIE I ANALIZĘ", command=self.calculate)
         self.btn_calc.pack(fill=tk.X, pady=15)
 
-        # --- SEKCJA WYNIKOWA ---
+        
         output_frame = ttk.LabelFrame(main_frame, text=" Wyniki obliczeń MNK ", padding="10")
         output_frame.pack(fill=tk.BOTH, expand=True)
 
@@ -74,7 +74,7 @@ class HeightAdjustmentApp:
 
             n, u = 3, 2
 
-            # 2. Macierze (zgodnie z zadaniem)
+            # 2. Macierze
             A = np.array([[1, 0], [-1, 1], [0, -1]])
             L = np.array([h[0], h[1], h[2] - HR])
             P = np.diag(1 / (m**2))
@@ -143,7 +143,6 @@ class HeightAdjustmentApp:
             self.txt_output.delete(1.0, tk.END)
             self.txt_output.insert(tk.END, f"BŁĄD DANYCH: {str(e)}")
 
-# --- KLUCZOWA CZĘŚĆ URUCHAMIAJĄCA ---
 if __name__ == "__main__":
     print(">>> Otwieranie okna GUI...")
     root = tk.Tk()
