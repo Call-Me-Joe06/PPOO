@@ -1,4 +1,4 @@
-#Oliwier Król 343549
+#Oliwier Król
 import numpy as np
 from scipy import stats
 
